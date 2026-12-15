@@ -1,5 +1,6 @@
 import { OAuthProvider, type OAuthHelpers } from "@cloudflare/workers-oauth-provider";
 import { OpenAPIHono } from "@hono/zod-openapi";
+import { cors } from "hono/cors";
 import { type AuthProps, handleAuth } from "./auth";
 import type { AppEnv, Env } from "./env";
 import { handleMcp } from "./mcp/server";
@@ -15,6 +16,9 @@ const app = new OpenAPIHono<AppEnv>({
 });
 
 const v1 = new OpenAPIHono<AppEnv>();
+
+// The read API is public and read-only, so any web page (such as a web build of an app) may call it.
+v1.use("*", cors({ origin: "*", allowMethods: ["GET", "HEAD", "OPTIONS"] }));
 
 v1.get("/health", async (c) => {
   const row = await c.env.DB.prepare("SELECT value FROM meta WHERE key = 'content_version'").first<{
