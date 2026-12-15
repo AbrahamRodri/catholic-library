@@ -9,8 +9,7 @@
     {
       "binding": "DB",
       "database_name": "catholic-library",
-      // Filled in after `wrangler d1 create catholic-library`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "8801329b-bd7c-4bda-b077-e7e059835fc4",
       "migrations_dir": "migrations"
     }
   ]
