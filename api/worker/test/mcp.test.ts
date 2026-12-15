@@ -75,7 +75,23 @@ describe("MCP tools", () => {
     await call("upload_sections", { work: "test-catechism", sections: [{ number: 1, passages: [{ number: 1, english: "a" }, { number: 2, english: "b" }] }] });
     const again = await call("upload_sections", { work: "test-catechism", sections: [{ number: 1, passages: [{ number: 1, english: "c" }] }] });
     expect(again.data.replaced).toEqual([1]);
+    const log = await env.DB.prepare("SELECT before FROM change_log WHERE action = 'upload_sections' ORDER BY id DESC").first<any>();
+    expect(JSON.parse(log.before).map((r: any) => r.english)).toEqual(["a", "b"]);
     expect((await call("read_section", { work: "test-catechism", number: 1 })).data.passages).toEqual([{ number: 1, english: "c", latin: null }]);
+  });
+
+  it("uploads a large work in a handful of queries", async () => {
+    await call("create_work", catechism);
+    const sections = Array.from({ length: 40 }, (_, i) => ({
+      number: i + 1,
+      passages: Array.from({ length: 50 }, (_, j) => ({ number: j + 1, english: `Section ${i + 1}, passage ${j + 1}.` })),
+    }));
+    const up = await call("upload_sections", { work: "test-catechism", sections });
+    expect(up.data).toMatchObject({ sections: 40, passages: 2000 });
+    const n = await env.DB.prepare("SELECT count(*) AS n FROM passages p JOIN sections s ON s.id = p.section WHERE s.work = 'test-catechism'").first<any>();
+    expect(n.n).toBe(2000);
+    const last = await call("read_section", { work: "test-catechism", number: 40 });
+    expect(last.data.passages[49]).toEqual({ number: 50, english: "Section 40, passage 50.", latin: null });
   });
 
   it("refuses bad input with a plain message", async () => {

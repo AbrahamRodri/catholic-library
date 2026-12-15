@@ -67,9 +67,10 @@ function increasing(numbers: number[], what: string) {
 }
 
 async function log(db: D1Database, actor: string, action: string, target: string, before: unknown, after: unknown, note?: string) {
+  const text = (v: unknown) => (v == null ? null : typeof v === "string" ? v : JSON.stringify(v));
   return db
     .prepare("INSERT INTO change_log (actor, action, target, before, after, note) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(actor, action, target, before == null ? null : JSON.stringify(before), after == null ? null : JSON.stringify(after), note ?? null);
+    .bind(actor, action, target, text(before), text(after), note ?? null);
 }
 
 async function bumpVersion(db: D1Database) {
@@ -158,36 +159,53 @@ export async function uploadSections(db: D1Database, actor: string, input: z.inf
     throw new ContentError(`${total} passages in one upload; send at most ${MAX_PASSAGES_PER_UPLOAD} at a time`);
   }
   const numbers = input.sections.map((s) => s.number);
-  const placeholders = numbers.map(() => "?").join(", ");
-  const { results: replaced } = await db
-    .prepare(`SELECT number FROM sections WHERE work = ? AND number IN (${placeholders})`)
-    .bind(input.work, ...numbers)
-    .all<{ number: number }>();
-  const statements: D1PreparedStatement[] = [
-    db.prepare(`DELETE FROM passages WHERE section IN (SELECT id FROM sections WHERE work = ? AND number IN (${placeholders}))`).bind(input.work, ...numbers),
-    db.prepare(`DELETE FROM sections WHERE work = ? AND number IN (${placeholders})`).bind(input.work, ...numbers),
-  ];
-  for (const s of input.sections) {
-    statements.push(
-      db.prepare("INSERT INTO sections (work, number, title, position) VALUES (?, ?, ?, ?)").bind(input.work, s.number, s.title ?? null, s.number),
-    );
-    s.passages.forEach((p, i) => {
-      statements.push(
-        db
-          .prepare(
-            "INSERT INTO passages (section, number, english, latin, position) VALUES ((SELECT id FROM sections WHERE work = ? AND number = ?), ?, ?, ?, ?)",
-          )
-          .bind(input.work, s.number, p.number, p.english, p.latin ?? null, i + 1),
-      );
-    });
-  }
-  statements.push(
-    db.prepare("UPDATE works SET updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE slug = ?").bind(input.work),
-    await log(db, actor, "upload_sections", input.work, { replaced_sections: replaced.map((r) => r.number) }, { sections: numbers, passages: total }),
-    await bumpVersion(db),
+  const nums = JSON.stringify(numbers);
+  // The text being replaced goes into the change log whole, so a re-upload can be undone.
+  const { results: old } = await db
+    .prepare(
+      `SELECT s.number AS section, s.title, p.number, p.english, p.latin
+         FROM sections s LEFT JOIN passages p ON p.section = s.id
+        WHERE s.work = ? AND s.number IN (SELECT value FROM json_each(?))
+        ORDER BY s.position, p.position`,
+    )
+    .bind(input.work, nums)
+    .all<{ section: number; title: string | null; number: number | null; english: string | null; latin: string | null }>();
+  const replaced = [...new Set(old.map((r) => r.section))];
+  const rows = input.sections.flatMap((s) =>
+    s.passages.map((p, i) => ({ s: s.number, n: p.number, e: p.english, l: p.latin ?? null, p: i + 1 })),
   );
-  await db.batch(statements);
-  return { work: input.work, sections: numbers.length, passages: total, replaced: replaced.map((r) => r.number) };
+  const payload = JSON.stringify(rows);
+  const before = JSON.stringify(old);
+  // D1 keeps a value under 2 MB; stay well inside it for the text and for the log entry.
+  if (payload.length > 1_500_000 || before.length > 1_500_000) {
+    throw new ContentError("this upload is too large for one call; send fewer sections at a time");
+  }
+  // A fixed handful of statements whatever the size, so an upload stays inside D1's
+  // per-request query limit on the free plan.
+  await db.batch([
+    db
+      .prepare("DELETE FROM passages WHERE section IN (SELECT id FROM sections WHERE work = ? AND number IN (SELECT value FROM json_each(?)))")
+      .bind(input.work, nums),
+    db.prepare("DELETE FROM sections WHERE work = ? AND number IN (SELECT value FROM json_each(?))").bind(input.work, nums),
+    db
+      .prepare(
+        `INSERT INTO sections (work, number, title, position)
+         SELECT ?1, j.value ->> 'number', j.value ->> 'title', j.value ->> 'number' FROM json_each(?2) j`,
+      )
+      .bind(input.work, JSON.stringify(input.sections.map((s) => ({ number: s.number, title: s.title ?? null })))),
+    db
+      .prepare(
+        `INSERT INTO passages (section, number, english, latin, position)
+         SELECT (SELECT id FROM sections WHERE work = ?1 AND number = j.value ->> 's'),
+                j.value ->> 'n', j.value ->> 'e', j.value ->> 'l', j.value ->> 'p'
+           FROM json_each(?2) j`,
+      )
+      .bind(input.work, payload),
+    db.prepare("UPDATE works SET updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE slug = ?").bind(input.work),
+    await log(db, actor, "upload_sections", input.work, old.length ? old : null, { sections: numbers, passages: total }),
+    await bumpVersion(db),
+  ]);
+  return { work: input.work, sections: numbers.length, passages: total, replaced };
 }
 
 export async function updatePassage(db: D1Database, actor: string, input: z.infer<typeof UpdatePassageInput>) {
