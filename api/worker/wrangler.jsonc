@@ -9,7 +9,7 @@
     // The Worker's public address. Local development overrides it in .dev.vars.
     "PUBLIC_URL": "https://catholic-library-api.rodriguez-abraham63.workers.dev",
     // GitHub logins allowed to sign in to the MCP server, comma-separated.
-    "ALLOWED_GITHUB_LOGINS": "AbrahamRodri",
+    "ALLOWED_GITHUB_LOGINS": "AbrahamRodri,dsilva737",
     // The "Catholic Library" GitHub OAuth App (owned by AbrahamRodri). Public, not a secret.
     "GITHUB_CLIENT_ID": "Ov23liTkjQfXoRSxqLGr"
   },
