@@ -126,7 +126,7 @@ Production facts:
 
 - D1 database `catholic-library`, KV namespace `OAUTH_KV`: their IDs are in `wrangler.jsonc`.
 - Secret `GITHUB_CLIENT_SECRET` (the production "Catholic Library" OAuth App, owned by AbrahamRodri) is set with `wrangler secret put` and never stored in the repo. You do not need it for anything above.
-- **Daily write limit.** The account is on the free plan: 100,000 rows written to D1 per day, reset at 00:00 UTC. Each verse costs about three rows (the verse, its search index, the index tree). The full Bible is about 110,000 rows, so a full reload takes two days. Other sites share this account; going over the limit blocks every database on it until the reset. Check before any bulk load.
+- **Daily write limit.** Treat the account as on the Workers free plan (not yet confirmed; check the plan in the Cloudflare dashboard): 100,000 rows written to D1 per day, reset at 00:00 UTC. Each verse costs about three rows (the verse, its search index, the index tree). The full Bible is about 110,000 rows, so a full reload takes two days. Other sites share this account; going over the limit blocks every database on it until the reset. Check before any bulk load.
 - To let a new person use the production MCP server, add their GitHub login to `ALLOWED_GITHUB_LOGINS` in `wrangler.jsonc` and deploy.
 
 ## Troubleshooting
