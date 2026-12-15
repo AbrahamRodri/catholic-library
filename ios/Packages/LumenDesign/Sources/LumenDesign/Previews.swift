@@ -9,6 +9,7 @@ import SwiftUI
 
 private struct Gallery: View {
         @State private var filter = "All"
+        @State private var search = ""
 
         init() { FontRegistrar.registerBundledFonts() }
 
@@ -22,6 +23,9 @@ private struct Gallery: View {
                         text: "And the light shineth in darkness, and the darkness did not comprehend it.",
                         reference: "John 1:5"
                     )
+                    #if os(iOS)
+                    LumenSearchField("Search the library", text: $search)
+                    #endif
                     ChoicePill(["All", "Saved", "Recent"], selection: $filter) { $0 }
                     VStack(spacing: 0) {
                         LedgerRow(lead: "I", title: "Holy Scripture", line: "Douay-Rheims beside the Latin Vulgate")

@@ -12,6 +12,9 @@
 
 import SwiftUI
 import CoreText
+#if canImport(UIKit)
+import UIKit
+#endif
 
 // MARK: - FontRegistrar
 
@@ -96,6 +99,13 @@ public enum AppFonts {
 
     /// EB Garamond Italic: long italic passages, the Latin beside the English
     public static func readingItalicFont(_ size: CGFloat) -> Font { .custom("EBGaramond-Italic", size: size) }
+
+    #if canImport(UIKit)
+    /// `bodyFont` for a SwiftUIX piece that takes a UIKit font
+    /// (`CocoaTextField`). Pass a `@ScaledMetric` size: a UIFont does not
+    /// grow with the phone's text by itself.
+    public static func bodyUIFont(_ size: CGFloat) -> UIFont? { UIFont(name: "EBGaramond-Medium", size: size) }
+    #endif
 }
 
 // MARK: - Named styles
