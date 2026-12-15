@@ -1,6 +1,6 @@
 ---
 name: lumen-design-system
-description: Apply or check the Lumen Viae look (colours, Cinzel and EB Garamond, gold act, ledgers, sheets, motion) in this app. Use before styling any SwiftUI view, when reviewing a UI change, or when asked whether something "looks right" or "matches Lumen Viae".
+description: Apply or check the Lumen Viae look (colours, Cinzel and EB Garamond, gold act, ledgers, sheets, motion) in the iOS or Android app. Use before styling any SwiftUI view or Compose composable, when reviewing a UI change, or when asked whether something "looks right" or "matches Lumen Viae".
 ---
 
 # Lumen Viae design system
@@ -10,11 +10,11 @@ The look in one line: a dark chapel lit by one candle. Night grounds, cream type
 ## Where the truth is
 
 1. `design/tokens.json`: every token, three themes.
-2. `Packages/LumenDesign/Sources/LumenDesign/`: the same tokens in Swift, plus the components.
+2. iOS: `ios/Packages/LumenDesign/Sources/LumenDesign/` (tokens in Swift, plus the components). Android: `android/designsystem/src/main/java/org/catholiclibrary/designsystem/` (`LvColors`, `LvType`, `Motion`, `LumenTheme`).
 3. `docs/design-tokens.md`: the tables and rules.
-4. Upstream: lumenviae-app's `docs/ai/design-system.md` (GitHub `AbrahamRodri/lumenviae-app`) for the full reasoning behind each rule.
+4. Upstream: lumenviae-app's `docs/ai/design-system.md` and lumenviae-android's `ui/theme` (GitHub `AbrahamRodri/lumenviae-app`) for the full reasoning behind each rule.
 
-## Styling a view
+## Styling a view (iOS)
 
 1. Ground: `.pageGround()` on a page; `.sheetGround()` on a sheet's content.
 2. Colours: `AppColors.*` only. A colour that belongs to a thing (vestment, rubric) comes from `LiturgicalColors.swift`. Never a hex at the call site.
@@ -24,7 +24,16 @@ The look in one line: a dark chapel lit by one candle. Night grounds, cream type
 6. Lines: `AppLine.hairline` in `AppColors.hairline` (card edge) or `AppColors.rule` (between rows).
 7. Motion: `Motion.*` and the three press styles. Words that change use `.contentTransition(.opacity)`.
 
-## Review checklist
+## Styling a composable (Android)
+
+1. Wrap in `LumenTheme { }`; draw the page on `LvColors.AppGradient`.
+2. Colours from `LvColors`, type from `LvType` (`kicker`, `title(26, 0.5f)`, `headline(16)`, `body()`, `reading(18)`, `italic(15)`).
+3. The one gold act on `LvColors.GoldCta` with `LvType.button()` words in `LvColors.Background`.
+4. Rows ruled with `LvColors.Gold.copy(alpha = 0.15f)`; card edges `LvColors.GoldBorder`, 16dp corners.
+5. Motion from `Motion`; skip drift when `LocalReduceMotion.current` is true.
+6. Compare with the iOS build of the same screen: they should read as one app.
+
+## Review checklist (both platforms)
 
 Answer each with yes or no, and fix every no:
 
@@ -42,4 +51,4 @@ Answer each with yes or no, and fix every no:
 
 ## Adding a token
 
-Add it to `design/tokens.json`, then `Theme.swift` (all three palettes) or `LiturgicalColors.swift`, then the table in `docs/design-tokens.md`, in one commit. Check contrast: text pairs need 4.5:1 on `background` and `card` in every theme.
+Add it to `design/tokens.json`, then iOS `Theme.swift` (all three palettes) or `LiturgicalColors.swift`, then Android `Color.kt`, then the table in `docs/design-tokens.md`, in one commit. Check contrast: text pairs need 4.5:1 on `background` and `card` in every theme.

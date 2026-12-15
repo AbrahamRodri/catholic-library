@@ -1,6 +1,6 @@
 ---
 name: new-screen
-description: Build a new SwiftUI screen, sheet or component for this app in the house pattern. Use whenever asked to add, build or lay out a page, tab, reader, sheet or reusable view.
+description: Build a new screen, sheet or component for the iOS (SwiftUI) or Android (Compose) app in the house pattern. Use whenever asked to add, build or lay out a page, tab, reader, sheet or reusable view on either platform.
 ---
 
 # Building a screen
@@ -11,7 +11,9 @@ description: Build a new SwiftUI screen, sheet or component for this app in the 
 2. Read `.claude/skills/lumen-design-system/SKILL.md`.
 3. If the screen shows any Scripture, prayer or Church text, read `.claude/skills/catholic-texts/SKILL.md` too.
 
-## The page pattern
+Screens are described once in `docs/screens.md` and built on both platforms. Build the one you were asked for; if the other platform lacks it, say so rather than building both unasked.
+
+## iOS: the page pattern
 
 ```swift
 import SwiftUI
@@ -55,7 +57,7 @@ struct LibraryView: View {
 - A reader (Scripture, a book, a prayer) hides the tab bar and may follow text size to `DynamicTypeSize.readerMaximum`.
 - The gold act, if any, is the last block before the tab bar or the foot.
 
-## The sheet pattern
+## iOS: the sheet pattern
 
 ```swift
 .sheet(isPresented: $showsTextOptions) {
@@ -81,10 +83,38 @@ struct LibraryView: View {
 
 ## Components
 
-A view used on two or more screens belongs in `Packages/LumenDesign` as `public`, with a doc comment saying where it is used, and an entry in the `Previews.swift` gallery. A view used once stays in the app.
+iOS: a view used on two or more screens belongs in `ios/Packages/LumenDesign` as `public`, with a doc comment saying where it is used, and an entry in the `Previews.swift` gallery. A view used once stays in the app. Android: the same rule with the `:designsystem` module.
+
+## Android: the page pattern
+
+```kotlin
+@Composable
+fun LibraryScreen(sections: List<LibrarySection>, onOpen: (LibrarySection) -> Unit) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(LvColors.AppGradient),
+        contentPadding = WindowInsets.safeDrawing.asPaddingValues(),
+    ) {
+        item {
+            Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("THE LIBRARY", style = LvType.kicker, color = LvColors.Gold)
+                Text("Every book, one shelf", style = LvType.title(26, 0.5f), color = LvColors.Cream)
+            }
+        }
+        itemsIndexed(sections) { index, section ->
+            LedgerRow(section.title, onClick = { onOpen(section) }, lead = section.numeral, line = section.line, showsRule = index < sections.lastIndex)
+        }
+    }
+}
+```
+
+- Gutters 24dp, rows at least 48dp, ruled with gold at 0.15.
+- Sheets are `ModalBottomSheet` on `LvColors.BackgroundDeep` with the same kicker-over-title header and ruled rows as iOS.
+- The back affordance is the system back plus a `BackCapsule`-style capsule at the top left, as on iOS.
 
 ## Done means
 
-- Builds, and the preview renders in all three themes.
+- Builds (`swift build` / `./gradlew :app:assembleDebug`), and the preview renders in all three themes.
 - The checklist in the design-system skill passes.
 - `docs/screens.md` is updated in the same commit if the screen's structure changed.

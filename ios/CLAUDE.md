@@ -1,0 +1,23 @@
+# iOS: guide for Claude
+
+SwiftUI, iOS 17+. The design system is the local Swift package `Packages/LumenDesign`; the app (`App/CatholicLibrary.xcodeproj`, not created yet) depends on it. The package's code is ported from lumenviae-app's `app/DesignSystem/`.
+
+## Rules
+
+1. **No hex at a call site.** Colours come from `AppColors` (theme) or `Vestment` / `Rubric` / `MarianBlue` (fixed things). New hex values go only in `Theme.swift` or `LiturgicalColors.swift`.
+2. **No `Font.custom` at a call site.** Use `AppFonts` or `.textStyle(...)`.
+3. **One filled gold act per screen** (`GoldCTAButton`, `.solid`). Everything else is `QuietGoldButton`, `BackCapsule`, `CircleGlyphButton` or an outline.
+4. **Ruled ledgers, not filled cards.** `LedgerRow` on the bare page.
+5. **Every hairline is `AppLine.hairline`.** Never `lineWidth: 0.5`.
+6. **Every sheet** uses `.sheetGround()` and `SheetHeader`.
+7. **Dark only.** `UIUserInterfaceStyle = Dark`. Text grows to `.xLarge` (`appMaximum`), readers to `.accessibility1` (`readerMaximum`).
+8. **Motion uses `Motion.*`.** Honour Reduce Motion.
+9. A view used on two or more screens goes in the package, `public`, with an entry in `Previews.swift`.
+
+## Icons
+
+`AppIcon("name")` from the package's asset catalog. `ph-*` (Phosphor Light) for chrome only. Devotional glyphs (`ch-*`, `lv-*`) come from lumenviae-app's `Assets.xcassets/Icons`; copy one in when a door needs it. Never an SF Symbol for a devotion.
+
+## Check
+
+`cd Packages/LumenDesign && swift build && swift test` on a Mac. Preview `Previews.swift` in all three themes.

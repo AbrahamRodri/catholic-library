@@ -9,3 +9,22 @@ build/
 *.dSYM.zip
 *.dSYM
 .env
+
+# Android
+.gradle/
+local.properties
+android/**/build/
+*.apk
+*.aab
+.idea/
+*.iml
+captures/
+
+# Elixir / Phoenix (api/)
+api/_build/
+api/deps/
+api/cover/
+api/priv/static/assets/
+api/.elixir_ls/
+*.ez
+erl_crash.dump

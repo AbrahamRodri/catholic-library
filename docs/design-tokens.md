@@ -1,6 +1,8 @@
 # Design tokens
 
-The tokens are in `design/tokens.json` (the same file as the Lumen Viae design system) and in Swift in `Packages/LumenDesign`. They come from the Lumen Viae iOS app (`DesignSystem/Theme.swift`, `FixedColors.swift`, `Typography.swift`). Change the JSON and the Swift together.
+The tokens are in `design/tokens.json` (the same file as the Lumen Viae design system) in Swift in `ios/Packages/LumenDesign` and in Kotlin in `android/designsystem`. They come from the Lumen Viae apps (iOS `DesignSystem/Theme.swift`, `FixedColors.swift`, `Typography.swift`; Android `ui/theme`). Change the JSON, the Swift and the Kotlin together.
+
+Names below are the iOS ones (`AppColors.gold`); Android's are the same in `LvColors` (`LvColors.Gold`) and `LvType`.
 
 ## Colour
 

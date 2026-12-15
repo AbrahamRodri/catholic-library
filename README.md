@@ -1,33 +1,37 @@
 # Catholic Library
 
-Catholic Library is an iPhone app in the Lumen Viae look. It holds Holy Scripture (Douay-Rheims beside the Latin Vulgate), the catechisms, the Fathers and Doctors of the Church, the councils, papal documents, lives of the saints, spiritual classics, prayers in Latin and English, and the liturgical calendar (traditional and modern).
+Catholic Library holds Holy Scripture (Douay-Rheims beside the Latin Vulgate), the catechisms, the Fathers and Doctors of the Church, the councils, papal documents, lives of the saints, spiritual classics, prayers in Latin and English, and the liturgical calendar (traditional and modern).
 
-The look is Lumen Viae's: "a dark chapel lit by one candle". Night grounds, cream type in Cinzel and EB Garamond, gold used sparingly, and one gold act per screen.
+This is a monorepo for three parts that ship together:
 
-## What is here
+| Folder | What it is | Stack |
+|---|---|---|
+| `ios/` | The iPhone app and its design system package | SwiftUI, iOS 17+ |
+| `android/` | The Android app and its design system module | Kotlin, Jetpack Compose |
+| `api/` | The hosted API that serves the library's texts and the calendar to both apps | Planned: Elixir, Phoenix, Ash, Postgres (as Lumen Viae) |
+| `design/` | `tokens.json`: the one source of the look for both apps | |
+| `docs/` | Tokens, screens, and how the parts fit | |
 
-| Path | What it is |
-|---|---|
-| `Packages/LumenDesign` | The design system as a Swift package: themes, colours, fonts, motion, buttons, sheets, ledger rows. The app depends on it and never writes a colour or font of its own. |
-| `design/tokens.json` | The design tokens, the same file as the Lumen Viae design system artifact. |
-| `docs/design-tokens.md` | The tokens explained, with the rules for using them. |
-| `docs/screens.md` | The five screens from the design canvas and how each is built. |
-| `CLAUDE.md` | The short guide Claude reads in every session. |
-| `.claude/skills/` | Project skills: building a screen, applying the design system, and handling Catholic texts. |
+The look is Lumen Viae's: "a dark chapel lit by one candle". Night grounds, cream type in Cinzel and EB Garamond, gold used sparingly, one gold act per screen. Design canvas: [Catholic Library: iOS screens](https://claude.ai/artifact/EroqLNWXzpJrMpPn1ZGLBi).
 
-The design canvas: [Catholic Library: iOS screens](https://claude.ai/artifact/EroqLNWXzpJrMpPn1ZGLBi).
+## Working in it with Claude
+
+`CLAUDE.md` at the root covers the whole repo. Each part has its own `CLAUDE.md` (`ios/`, `android/`, `api/`) that loads when you work there. Project skills in `.claude/skills/`:
+
+- `lumen-design-system`: apply or review the look, on either platform
+- `new-screen`: build a screen or sheet on iOS or Android
+- `catholic-texts`: rules for every text and for the app's voice
+- `api-content`: the content model and how the apps read it
 
 ## Getting started
 
-1. Open Xcode 16 or later and create the iOS app project at the repo root (`App/CatholicLibrary.xcodeproj`, product name Catholic Library, SwiftUI, iOS 17). The Xcode project is not checked in yet.
-2. Add the local package: File > Add Package Dependencies > Add Local, choose `Packages/LumenDesign`.
-3. In the app's `init`, call `FontRegistrar.registerBundledFonts()`.
-4. On the root view, apply `.dynamicTypeSize(...DynamicTypeSize.appMaximum)` and `.pageGround()`.
-5. Set `UIUserInterfaceStyle` to `Dark` in the target's Info settings. All three themes are dark.
+- **iOS:** see `ios/README.md`.
+- **Android:** open `android/` in Android Studio, or `cd android && ./gradlew :app:assembleDebug`.
+- **API:** not scaffolded yet; see `api/README.md`.
 
-## Fonts and icons
+## Licences
 
-Cinzel and EB Garamond are bundled under the SIL Open Font License (`Packages/LumenDesign/Sources/LumenDesign/Resources/Fonts/OFL.txt`). The `ph-*` icons are Phosphor Light (MIT).
+Cinzel and EB Garamond: SIL Open Font License (copies beside the fonts). `ph-*` icons: Phosphor (MIT).
 
 ## Not copied
 

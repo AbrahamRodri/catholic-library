@@ -5,6 +5,10 @@ description: Rules for any Scripture, prayer, catechism, Church document, saint'
 
 # Catholic texts and voice
 
+## Where texts live
+
+Every text is stored once, in the API (`api/`), and the apps read it from there (see the `api-content` skill). Never paste a text into Swift or Kotlin. UI copy (titles, kickers, buttons) lives in each app's string catalog.
+
 ## The texts are verbatim
 
 - Every text is public domain and copied exactly from its source. Never invent, paraphrase, modernise, shorten silently or "smooth" a text. If a passage is cut, mark the cut.
