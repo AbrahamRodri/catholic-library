@@ -31,3 +31,9 @@ node_modules/
 dist/
 .env
 .env.*
+# Cloudflare: local secrets and wrangler's local state
+.dev.vars
+.dev.vars.*
+.wrangler/
+# Built Bible SQL and other ingest output
+api/ingest/build/
