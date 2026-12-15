@@ -8,7 +8,7 @@ This is a monorepo for three parts that ship together:
 |---|---|---|
 | `ios/` | The iPhone app and its design system package | SwiftUI, iOS 17+ |
 | `android/` | The Android app and its design system module | Kotlin, Jetpack Compose |
-| `api/` | The hosted API that serves the library's texts and the calendar to both apps | Python and TypeScript; exact stack to be decided |
+| `api/` | The hosted API that serves the library's texts and the calendar to both apps | Hono Worker on Cloudflare with D1; Python bulk import |
 | `design/` | `tokens.json`: the one source of the look for both apps | |
 | `docs/` | Tokens, screens, and how the parts fit | |
 
@@ -27,7 +27,7 @@ The look is Lumen Viae's: "a dark chapel lit by one candle". Night grounds, crea
 
 - **iOS:** see `ios/README.md`.
 - **Android:** open `android/` in Android Studio, or `cd android && ./gradlew :app:assembleDebug`.
-- **API:** not scaffolded yet; see `api/README.md`.
+- **API:** live at [catholic-library-api](https://catholic-library-api.rodriguez-abraham63.workers.dev/v1/health); see `api/README.md`. To run it on your own machine, follow [docs/api-playbook.md](docs/api-playbook.md).
 
 ## Licences
 

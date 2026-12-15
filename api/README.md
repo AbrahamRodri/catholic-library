@@ -13,6 +13,8 @@ Confirmed by Abraham on 15 December 2026 ("start building"): one TypeScript Work
 - **Work offline in the apps:** serve whole works as downloadable bundles so Scripture opens without a connection.
 - **Load Scripture first:** Douay-Rheims and the Clementine Vulgate, verse by verse.
 
+Setting up on your own machine: [docs/api-playbook.md](../docs/api-playbook.md).
+
 ## Layout
 
 | Folder | What |

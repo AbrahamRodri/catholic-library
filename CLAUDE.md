@@ -12,7 +12,7 @@ iPieta is a reference for *which features* to have, nothing more. Never copy its
 | `android/` | Android app (Compose) and the `:designsystem` module | `android/CLAUDE.md` |
 | `api/` | The hosted API (Hono Worker on Cloudflare with D1; Python bulk import) | `api/CLAUDE.md` |
 | `design/tokens.json` | The one source of colours, type, spacing, radii for both apps | `docs/design-tokens.md` |
-| `docs/` | `design-tokens.md`, `screens.md` | |
+| `docs/` | `design-tokens.md`, `screens.md`, `api-playbook.md` (set up and run the API on your machine) | |
 
 Work in one part at a time and read that part's `CLAUDE.md` first. A change that crosses parts (a new field the API serves and both apps show) lands in one commit or in back-to-back commits, API first.
 

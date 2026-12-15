@@ -1,6 +1,6 @@
 # API: guide for Claude
 
-TypeScript Worker (Hono on Cloudflare Workers, D1) in `worker/`; Python bulk import (uv) in `ingest/`. Confirmed 15 December 2026; plan and milestones in `PLAN.md`, commands in `README.md`. Run `npm test` in `worker/` and `uv run pytest` in `ingest/` before committing.
+TypeScript Worker (Hono on Cloudflare Workers, D1) in `worker/`; Python bulk import (uv) in `ingest/`. Confirmed 15 December 2026; plan and milestones in `PLAN.md`, commands in `README.md`. New to the API: `docs/api-playbook.md`. Run `npm test` in `worker/` and `uv run pytest` in `ingest/` before committing.
 
 ## Rules (any stack)
 

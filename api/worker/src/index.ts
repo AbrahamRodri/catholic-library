@@ -72,22 +72,37 @@ const mcpHandler = {
   },
 };
 
-// The MCP endpoint's public address. Change it here if the Worker moves to its own domain.
-export const MCP_RESOURCE = "https://catholic-library-api.rodriguez-abraham63.workers.dev/mcp";
+function buildProvider(publicUrl: string) {
+  const resource = new URL("/mcp", publicUrl).toString();
+  return new OAuthProvider<Env>({
+    resourceMetadata: {
+      resource,
+      authorization_servers: [new URL(publicUrl).origin],
+      resource_name: "Catholic Library",
+    },
+    requiredScopes: ["library:write"],
+    apiRoute: "/mcp",
+    apiHandler: mcpHandler as unknown as ExportedHandler<Env> & Required<Pick<ExportedHandler<Env>, "fetch">>,
+    defaultHandler: defaultHandler as unknown as ExportedHandler<Env>,
+    authorizeEndpoint: "/authorize",
+    tokenEndpoint: "/token",
+    clientRegistrationEndpoint: "/register",
+    scopesSupported: ["library:write"],
+    clientIdMetadataDocumentEnabled: true,
+  });
+}
 
-export default new OAuthProvider<Env>({
-  resourceMetadata: {
-    resource: MCP_RESOURCE,
-    authorization_servers: [new URL(MCP_RESOURCE).origin],
-    resource_name: "Catholic Library",
+// One provider per public address: PUBLIC_URL is the workers.dev address in production
+// and http://localhost:8787 in local development (set in .dev.vars).
+const providers = new Map<string, ReturnType<typeof buildProvider>>();
+
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    let provider = providers.get(env.PUBLIC_URL);
+    if (!provider) {
+      provider = buildProvider(env.PUBLIC_URL);
+      providers.set(env.PUBLIC_URL, provider);
+    }
+    return provider.fetch(request, env, ctx);
   },
-  requiredScopes: ["library:write"],
-  apiRoute: "/mcp",
-  apiHandler: mcpHandler as unknown as ExportedHandler<Env> & Required<Pick<ExportedHandler<Env>, "fetch">>,
-  defaultHandler: defaultHandler as unknown as ExportedHandler<Env>,
-  authorizeEndpoint: "/authorize",
-  tokenEndpoint: "/token",
-  clientRegistrationEndpoint: "/register",
-  scopesSupported: ["library:write"],
-  clientIdMetadataDocumentEnabled: true,
-});
+} satisfies ExportedHandler<Env>;
