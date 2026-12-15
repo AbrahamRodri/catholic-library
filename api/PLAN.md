@@ -76,6 +76,16 @@ Later, only with permission or a clean source: CCEL (Fathers), Haydock, Trent. N
 | 4 | Other books | Baltimore Catechism, Imitation of Christ and first prayers loaded through the MCP |
 | 5 | Offline pack | SQLite pack in R2; `/v1/packs` lists it; the app reads with no connection |
 | 6 | Calendar | `/v1/calendar` and `/v1/today`, modern rite then traditional |
+| 7 | Ask a question (distant, not being built) | A person asks a theological question in the app and gets a short answer that cites the passages it rests on, each opening the reader at that place |
+
+## Later: ask a question (milestone 7)
+
+Abraham, 15 December 2026: "added to the plan, but it's distant. We're not building for that yet." Nothing below is built until he says so, and it must not change the work above.
+
+- **Find.** When a work is uploaded or changed, each section (or a run of passages) is embedded into Cloudflare Vectorize, keyed by its D1 work, section and passage ids. D1 stays the one source of truth; Vectorize only points back into it.
+- **Ask.** `POST /v1/ask` on the same Worker takes a question, finds the closest passages, and has Claude answer using only those passages.
+- **Cite.** The answer returns citations (`{work, section, from, to}`, shown as "John 1:1-5"). The app shows each as a link that opens the reader at that place.
+- **Open points for then:** the cost of model calls per question (likely behind the tip jar or a subscription); limits per device; how answers stay faithful to the texts and say "the library does not say" when nothing fits; the house voice rule against mentioning AI in the app's copy needs Abraham's call for this feature.
 
 ## Contract changes to agree
 
