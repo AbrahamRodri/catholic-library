@@ -76,7 +76,7 @@ struct ReaderView: View {
     // MARK: Top bar
 
     private var topBar: some View {
-        BackBar(target.workTitle) {
+        BackBar(title: target.workTitle) {
             HStack(spacing: 10) {
                 CircleGlyphButton("Text size", action: { showsTextOptions = true }) {
                     Text(verbatim: "Aa").font(AppFonts.titleFont(15))

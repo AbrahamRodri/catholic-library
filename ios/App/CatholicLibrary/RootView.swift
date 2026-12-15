@@ -166,7 +166,7 @@ private struct TabBar: View {
 
 /// Pages hide the system navigation bar and show a `BackCapsule`, which
 /// would otherwise turn off the edge swipe back. This keeps it on.
-extension UINavigationController: UIGestureRecognizerDelegate {
+extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
     override open func viewDidLoad() {
         super.viewDidLoad()
         interactivePopGestureRecognizer?.delegate = self
