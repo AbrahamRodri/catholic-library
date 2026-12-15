@@ -2,6 +2,20 @@
 
 From the design canvas: [Catholic Library: iOS screens](https://claude.ai/artifact/EroqLNWXzpJrMpPn1ZGLBi). iPhone, 390 x 844 points, Candlelit theme.
 
+## Built first: bare bones
+
+The first build follows the "Bare bones" page of the [reader redesign canvas](https://claude.ai/artifact/3Rf212Rgcavh7TaDGfxp7Y), not the five tabs below:
+
+- Three tabs: **Library**, **Search**, **Saved**. Tab bar on `backgroundDeep` with a `rule` hairline on top; the current tab gold, the rest `textSecondary`; labels Cinzel 10.
+- Library: `PageHeader` ("CATHOLIC LIBRARY" over "Library"), the collections as `LedgerRow`s led by Roman numerals. An empty shelf reads "Coming later".
+- A collection: `BackCapsule("Library")`, kicker "COLLECTION" over its title, its books as `LedgerRow`s (author or Latin title as the line).
+- A book: `BackCapsule` naming the collection, the book's title, the gold act CONTINUE (with the place under it) or BEGIN, then CONTENTS: a five-column grid of chapter numbers for untitled chapters (the last-read one on `cardElevated` with a gold edge), else a ledger of titled sections.
+- The reader: `BackCapsule` naming the book, Aa and the bookmark as `CircleGlyphButton`s; centred kicker (the book) over "Chapter N" and a short `OrnamentDivider`; `VerseBlock`s; foot of previous and next around "CHAPTER N OF M". No tab bar. Aa is a sheet of five text sizes.
+- Search: kicker "EVERY TEXT AT ONCE" over "Search", `LumenSearchField`, results ruled: the reference in Cinzel, the snippet with matched words in `goldLight`. A result opens the reader at that verse.
+- Saved: kicker "YOURS" over "Saved"; WHERE YOU LEFT OFF and BOOKMARKS as ledgers.
+
+The sections below are the fuller design, for later.
+
 ## Tabs
 
 Today, Library, Bible, Prayers, Calendar. The tab bar sits on `backgroundDeep` under a fading scrim with a `rule` hairline on top; the current tab's glyph and label are gold, the rest `textSecondary`. Labels in Cinzel 10. A pushed reader hides the tab bar and shows its own foot.

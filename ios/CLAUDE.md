@@ -1,6 +1,6 @@
 # iOS: guide for Claude
 
-SwiftUI, iOS 17+. The design system is the local Swift package `Packages/LumenDesign`; the app (`App/CatholicLibrary.xcodeproj`, not created yet) depends on it. The package's code is ported from lumenviae-app's `app/DesignSystem/`.
+SwiftUI, iOS 17+. The design system is the local Swift package `Packages/LumenDesign`; the app (`App/CatholicLibrary.xcodeproj`, generated from `App/project.yml` with XcodeGen and checked in) depends on it. What each screen file does is in `ios/README.md`. The package's code is ported from lumenviae-app's `app/DesignSystem/`.
 
 ## Rules
 
@@ -21,4 +21,6 @@ SwiftUI, iOS 17+. The design system is the local Swift package `Packages/LumenDe
 
 ## Check
 
-From `Packages/LumenDesign`: `xcodebuild -scheme LumenDesign -destination 'generic/platform=iOS Simulator' build`, then `swift test`. `swift test` builds for macOS, so it skips iOS-only views such as `LumenSearchField`; the `xcodebuild` line is the one that checks them. Preview `Previews.swift` in all three themes.
+The app: from `ios/App`, `xcodegen generate` after adding or moving a file, then `xcodebuild -project CatholicLibrary.xcodeproj -scheme CatholicLibrary -destination 'generic/platform=iOS Simulator' build`.
+
+The package: from `Packages/LumenDesign`: `xcodebuild -scheme LumenDesign -destination 'generic/platform=iOS Simulator' build`, then `swift test`. `swift test` builds for macOS, so it skips iOS-only views such as `LumenSearchField`; the `xcodebuild` line is the one that checks them. Preview `Previews.swift` in all three themes.

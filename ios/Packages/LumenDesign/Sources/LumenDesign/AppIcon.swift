@@ -7,7 +7,8 @@
 //
 //  Families (same rules as Lumen Viae):
 //  - `ph-*`  Phosphor Light (MIT): chrome only. Carets, close, search,
-//            check, play, bookmark. Vendored: the eight in the catalog.
+//            check, play, bookmark, books (the Library tab). Vendored:
+//            the nine in the catalog.
 //  - `ch-*`  Christicons, `lv-*` drawn for Lumen Viae: devotional glyphs
 //            at a 1.5 stroke on a 24 grid. None vendored yet; copy a
 //            glyph from lumenviae-app's `Assets.xcassets/Icons` when a
