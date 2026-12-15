@@ -1,6 +1,6 @@
 # API: guide for Claude
 
-Python and TypeScript; the proposed stack and phases are in `PLAN.md`, still to be confirmed (see `README.md`). Not scaffolded yet: do not pick frameworks or scaffold until the decision is written in `README.md`.
+TypeScript Worker (Hono on Cloudflare Workers, D1) in `worker/`; Python bulk import (uv) in `ingest/`. Confirmed 15 December 2026; plan and milestones in `PLAN.md`, commands in `README.md`. Run `npm test` in `worker/` and `uv run pytest` in `ingest/` before committing.
 
 ## Rules (any stack)
 

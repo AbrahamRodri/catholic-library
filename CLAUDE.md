@@ -10,7 +10,7 @@ iPieta is a reference for *which features* to have, nothing more. Never copy its
 |---|---|---|
 | `ios/` | iPhone app (SwiftUI) and `Packages/LumenDesign` | `ios/CLAUDE.md` |
 | `android/` | Android app (Compose) and the `:designsystem` module | `android/CLAUDE.md` |
-| `api/` | The hosted API (Python and TypeScript; exact stack to be decided) | `api/CLAUDE.md` |
+| `api/` | The hosted API (Hono Worker on Cloudflare with D1; Python bulk import) | `api/CLAUDE.md` |
 | `design/tokens.json` | The one source of colours, type, spacing, radii for both apps | `docs/design-tokens.md` |
 | `docs/` | `design-tokens.md`, `screens.md` | |
 

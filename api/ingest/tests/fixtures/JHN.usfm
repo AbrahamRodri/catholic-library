@@ -1,0 +1,16 @@
+\id JHN Douay-Rheims fixture (made up for tests, not the real text)
+\h John
+\toc1 The Holy Gospel of Jesus Christ According to Saint John
+\mt1 John
+\c 1
+\s1 A heading that is not text
+\p
+\v 1 In the beginning was the Word,\f + \fr 1:1 \ft A footnote that must vanish.\f* and the Word was with God.
+\v 2 The \nd Lord\nd* was \w here|strong="G1234"\w* in the beginning.
+\q1
+\v 3 A line of poetry
+\q2 that runs on.
+\v 4-5 A bridged verse.
+\c 2
+\p
+\v 1 And the third day \x - \xo 2:1 \xt Mt 1:1\x*there was a marriage.

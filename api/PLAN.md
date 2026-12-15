@@ -1,6 +1,6 @@
 # API plan
 
-Status: proposed, 15 December 2026. Abraham chose Python and TypeScript; the exact tools below come from the stack research and still need his yes (first task in Linear). Tracked in Linear: project "Catholic Library API", team Catholic-Library.
+Status: confirmed, 15 December 2026 (Abraham: "start building"). Tracked in Linear: project "Catholic Library API", team Catholic-Library.
 
 ## The one goal
 
@@ -44,11 +44,11 @@ Every write is checked (no empty passages, a source on every work, numbering in 
 
 Sign-in: OAuth on the Worker (Cloudflare's workers-oauth-provider) with GitHub login, allowing only `AbrahamRodri`. That lets claude.ai and Claude Code both connect.
 
-## Tools (proposed)
+## Tools
 
 | Part | Pick | Why |
 |---|---|---|
-| Bulk import | Python 3.12, uv, usfm-grammar (USFM), lxml (HTML/XML), Pydantic (checks) | eBible ships USFM |
+| Bulk import | Python 3.12, uv, a small USFM reader (no dependencies), stdlib sqlite3 in tests | eBible's USFM is regular; fewer moving parts |
 | API and MCP | TypeScript, Hono, @hono/zod-openapi, the MCP TypeScript SDK on Workers | One small Worker for both |
 | Database | Cloudflare D1 | SQLite; free tier covers this |
 | Files (later) | Cloudflare R2 | Offline packs, no egress fees |
