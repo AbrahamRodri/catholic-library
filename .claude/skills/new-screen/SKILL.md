@@ -21,12 +21,13 @@ import LumenDesign
 
 struct LibraryView: View {
     @State private var filter: LibraryFilter = .all
+    @State private var search = ""
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 PageHeader(kicker: "The library", title: "Every book, one shelf")
-                LibrarySearchField()
+                LumenSearchField("Search the library", text: $search)
                 ChoicePill(LibraryFilter.allCases, selection: $filter) { $0.title }
                 VStack(spacing: 0) {
                     ForEach(Array(sections.enumerated()), id: \.element.id) { index, section in
@@ -85,6 +86,13 @@ struct LibraryView: View {
 
 iOS: a view used on two or more screens belongs in `ios/Packages/LumenDesign` as `public`, with a doc comment saying where it is used, and an entry in the `Previews.swift` gallery. A view used once stays in the app. Android: the same rule with the `:designsystem` module.
 
+Before writing a control, go down this list and stop at the first that fits:
+
+1. Our own component in `LumenDesign` or `:designsystem`.
+2. The plain SwiftUI or Compose Foundation piece, with our colours and type.
+3. A kit part: SwiftUIX on iOS, Compose Unstyled on Android. It always gets a wrapper in the design system, styled with the tokens, even if one screen uses it. Copy `LumenSearchField.swift` or `SwitchRow.kt`.
+4. Something new from scratch.
+
 ## Android: the page pattern
 
 ```kotlin
@@ -110,11 +118,11 @@ fun LibraryScreen(sections: List<LibrarySection>, onOpen: (LibrarySection) -> Un
 ```
 
 - Gutters 24dp, rows at least 48dp, ruled with gold at 0.15.
-- Sheets are `ModalBottomSheet` on `LvColors.BackgroundDeep` with the same kicker-over-title header and ruled rows as iOS.
+- Sheets are Compose Unstyled's Drawer (not its deprecated `UnstyledModalBottomSheet`, nor Material's), wrapped in `:designsystem`, on `LvColors.BackgroundDeep` with the same kicker-over-title header and ruled rows as iOS.
 - The back affordance is the system back plus a `BackCapsule`-style capsule at the top left, as on iOS.
 
 ## Done means
 
-- Builds (`swift build` / `./gradlew :app:assembleDebug`), and the preview renders in all three themes.
+- Builds (the `xcodebuild` line in `ios/CLAUDE.md` / `./gradlew :app:assembleDebug`), and the preview renders in all three themes.
 - The checklist in the design-system skill passes.
 - `docs/screens.md` is updated in the same commit if the screen's structure changed.

@@ -12,12 +12,13 @@ SwiftUI, iOS 17+. The design system is the local Swift package `Packages/LumenDe
 6. **Every sheet** uses `.sheetGround()` and `SheetHeader`.
 7. **Dark only.** `UIUserInterfaceStyle = Dark`. Text grows to `.xLarge` (`appMaximum`), readers to `.accessibility1` (`readerMaximum`).
 8. **Motion uses `Motion.*`.** Honour Reduce Motion.
-9. A view used on two or more screens goes in the package, `public`, with an entry in `Previews.swift`.
+9. **New controls start from SwiftUIX** (0.3.2, MIT), which `import LumenDesign` brings with it. Use our own component first, plain SwiftUI second, SwiftUIX for behaviour neither has (`CocoaTextField`, `PaginationView`, `TextView`). Wrap it in the package and style it with `AppColors`, `AppFonts` and `AppLine`, never its default look; copy `LumenSearchField.swift`. Where plain SwiftUI on iOS 17 does the job, use that.
+10. A view used on two or more screens goes in the package, `public`, with an entry in `Previews.swift`.
 
 ## Icons
 
-`AppIcon("name")` from the package's asset catalog. `ph-*` (Phosphor Light) for chrome only. Devotional glyphs (`ch-*`, `lv-*`) come from lumenviae-app's `Assets.xcassets/Icons`; copy one in when a door needs it. Never an SF Symbol for a devotion.
+`AppIcon("name")` from the package's asset catalog. `ph-*` (Phosphor Light) for chrome only. Devotional glyphs (`ch-*`, `lv-*`) come from lumenviae-app's `Assets.xcassets/Icons`; copy one in when a door needs it. Never an SF Symbol for a devotion, SwiftUIX's `SFSymbolName` included.
 
 ## Check
 
-`cd Packages/LumenDesign && swift build && swift test` on a Mac. Preview `Previews.swift` in all three themes.
+From `Packages/LumenDesign`: `xcodebuild -scheme LumenDesign -destination 'generic/platform=iOS Simulator' build`, then `swift test`. `swift test` builds for macOS, so it skips iOS-only views such as `LumenSearchField`; the `xcodebuild` line is the one that checks them. Preview `Previews.swift` in all three themes.

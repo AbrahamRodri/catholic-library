@@ -34,7 +34,24 @@ Work in one part at a time and read that part's `CLAUDE.md` first. A change that
 3. **No hex and no raw font outside the design system** on either platform.
 4. **One filled gold act per screen.** Ruled ledgers, not filled cards. Touch targets 44pt / 48dp. Text 13 or more except the 10 Cinzel kicker. Dark only: three themes (Candlelit default, Marian Blue, Midnight).
 5. **Texts are verbatim and public domain**, stored once in the API, never retyped in an app. Douay-Rheims numbering ("Psalm 33" is the Hebrew 34).
-6. **No emoji** anywhere: code, copy, commits, PRs.
+6. **Build on the kits, in our look.** New controls start from SwiftUIX (iOS) or Compose Unstyled (Android). See "Component kits" below.
+7. **No emoji** anywhere: code, copy, commits, PRs.
+
+## Component kits
+
+| Platform | Kit | Version | Licence | Comes through |
+|---|---|---|---|---|
+| iOS | [SwiftUIX](https://github.com/SwiftUIX/SwiftUIX) | 0.3.2 | MIT | `import LumenDesign` (re-exported) |
+| Android | [Compose Unstyled](https://composeunstyled.com/docs) | 2.11.0 | MIT | `:designsystem` (`api` dependency) |
+
+The kits give behaviour (focus, gestures, accessibility); the Lumen Viae tokens give the look. Never ship a kit component in its default look. Which to reach for, in order:
+
+1. **Our own component**, if the design system has one: `PageHeader`, `LedgerRow`, the gold act and so on. Never rebuild one from a kit part.
+2. **The plain platform piece** (a `ScrollView`, a `LazyColumn`, a `Text`) when it needs only our colours and type.
+3. **A kit component** for a control with real behaviour that we do not have: a text field, a switch, a menu, a drawer, a pager. Wrap it in the design system, styled with the tokens, and have screens use the wrapper. `LumenSearchField` (iOS) and `SwitchRow` (Android) are the patterns to copy.
+4. **Our own from scratch** only when no kit part fits.
+
+Compose Unstyled is the free library. Never add Composables One, the paid one by the same makers.
 
 ## Voice
 

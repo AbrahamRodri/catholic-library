@@ -14,6 +14,10 @@ The look in one line: a dark chapel lit by one candle. Night grounds, cream type
 3. `docs/design-tokens.md`: the tables and rules.
 4. Upstream: lumenviae-app's `docs/ai/design-system.md` and lumenviae-android's `ui/theme` (GitHub `AbrahamRodri/lumenviae-app`) for the full reasoning behind each rule.
 
+## The kits underneath
+
+SwiftUIX (iOS) and Compose Unstyled (Android) are the base to build new controls on. They supply behaviour, never the look: every colour, font, line and motion still comes from the tokens. Reach for our own component first, the plain platform piece second, a kit part third; the full rule is in the root `CLAUDE.md`, "Component kits". Patterns to copy: `LumenSearchField.swift` and `SwitchRow.kt`.
+
 ## Styling a view (iOS)
 
 1. Ground: `.pageGround()` on a page; `.sheetGround()` on a sheet's content.
@@ -22,7 +26,8 @@ The look in one line: a dark chapel lit by one candle. Night grounds, cream type
 4. Structure: `PageHeader` at the top; `LedgerRow`s on the bare page; `ChoicePill` for 2 to 3 options; `OrnamentDivider` to set off a title.
 5. Acts: exactly one `GoldCTAButton` (solid) per screen, or none. Secondary acts are `QuietGoldButton`; navigation is `BackCapsule`; single glyphs are `CircleGlyphButton`.
 6. Lines: `AppLine.hairline` in `AppColors.hairline` (card edge) or `AppColors.rule` (between rows).
-7. Motion: `Motion.*` and the three press styles. Words that change use `.contentTransition(.opacity)`.
+7. Search: `LumenSearchField`. Any other SwiftUIX piece is wrapped and styled the same way; one that takes a UIKit font uses `AppFonts.bodyUIFont` with a `@ScaledMetric` size.
+8. Motion: `Motion.*` and the three press styles. Words that change use `.contentTransition(.opacity)`.
 
 ## Styling a composable (Android)
 
@@ -30,8 +35,9 @@ The look in one line: a dark chapel lit by one candle. Night grounds, cream type
 2. Colours from `LvColors`, type from `LvType` (`kicker`, `title(26, 0.5f)`, `headline(16)`, `body()`, `reading(18)`, `italic(15)`).
 3. The one gold act on `LvColors.GoldCta` with `LvType.button()` words in `LvColors.Background`.
 4. Rows ruled with `LvColors.Gold.copy(alpha = 0.15f)`; card edges `LvColors.GoldBorder`, 16dp corners.
-5. Motion from `Motion`; skip drift when `LocalReduceMotion.current` is true.
-6. Compare with the iOS build of the same screen: they should read as one app.
+5. On or off settings are `SwitchRow`. Any other Compose Unstyled part is wrapped in `:designsystem` and given `LvColors`, `LvType` and a 48dp target.
+6. Motion from `Motion`; skip drift when `LocalReduceMotion.current` is true.
+7. Compare with the iOS build of the same screen: they should read as one app.
 
 ## Review checklist (both platforms)
 
@@ -39,6 +45,7 @@ Answer each with yes or no, and fix every no:
 
 - [ ] No hex literal or `Color(red:...)` outside `Theme.swift` and `LiturgicalColors.swift`
 - [ ] No `Font.custom` or `.font(.system...)` outside `Typography.swift`
+- [ ] No kit component in its default look, and none used straight from a screen without a design-system wrapper
 - [ ] At most one solid gold button on the screen
 - [ ] No filled card where a ledger would do
 - [ ] Every tap target 44pt or more; nothing under 13pt except the 10pt kicker

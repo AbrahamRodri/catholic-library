@@ -6,4 +6,4 @@
 4. On the root view, apply `.dynamicTypeSize(...DynamicTypeSize.appMaximum)` and `.pageGround()`.
 5. Set `UIUserInterfaceStyle` to `Dark` in the target's Info settings. All three themes are dark.
 
-The package has not been built yet: build it and run its tests first (`cd ios/Packages/LumenDesign && swift test` on a Mac, or open it in Xcode).
+The package depends on [SwiftUIX](https://github.com/SwiftUIX/SwiftUIX) (MIT), which Xcode fetches by itself. `import LumenDesign` brings both. The build and test commands are in `ios/CLAUDE.md`.

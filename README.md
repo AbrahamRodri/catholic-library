@@ -31,7 +31,7 @@ The look is Lumen Viae's: "a dark chapel lit by one candle". Night grounds, crea
 
 ## Licences
 
-Cinzel and EB Garamond: SIL Open Font License (copies beside the fonts). `ph-*` icons: Phosphor (MIT).
+Cinzel and EB Garamond: SIL Open Font License (copies beside the fonts). `ph-*` icons: Phosphor (MIT). Component kits: SwiftUIX and Compose Unstyled (both MIT). The MIT licence asks for its notice in the shipped apps, so list both kits on the apps' acknowledgements page.
 
 ## Not copied
 
