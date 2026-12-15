@@ -61,5 +61,5 @@ One-time setup:
 
 1. Create a GitHub OAuth App (github.com, Settings, Developer settings, OAuth Apps). Homepage `https://catholic-library-api.rodriguez-abraham63.workers.dev`, callback `https://catholic-library-api.rodriguez-abraham63.workers.dev/callback`.
 2. `npx wrangler kv namespace create OAUTH_KV` and put its id in wrangler.jsonc.
-3. `npx wrangler secret put GITHUB_CLIENT_ID` and `npx wrangler secret put GITHUB_CLIENT_SECRET`.
+3. Put the app's client ID in `GITHUB_CLIENT_ID` in wrangler.jsonc (done: the "Catholic Library" app), and run `npx wrangler secret put GITHUB_CLIENT_SECRET`.
 4. `npm run deploy`, then add `https://catholic-library-api.rodriguez-abraham63.workers.dev/mcp` as a custom connector in Claude.

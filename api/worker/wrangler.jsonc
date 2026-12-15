@@ -7,9 +7,11 @@
   "observability": { "enabled": true },
   "vars": {
     // GitHub logins allowed to sign in to the MCP server, comma-separated.
-    "ALLOWED_GITHUB_LOGINS": "AbrahamRodri"
+    "ALLOWED_GITHUB_LOGINS": "AbrahamRodri",
+    // The "Catholic Library" GitHub OAuth App (owned by AbrahamRodri). Public, not a secret.
+    "GITHUB_CLIENT_ID": "Ov23liTkjQfXoRSxqLGr"
   },
-  // Secrets (set with `wrangler secret put`): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET.
+  // Secret (set with `wrangler secret put GITHUB_CLIENT_SECRET`): the OAuth App's client secret.
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",
