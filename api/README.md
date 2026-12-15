@@ -4,7 +4,7 @@ The hosted API both apps read their content from. Not scaffolded yet.
 
 ## Stack
 
-Python and TypeScript (Abraham, 15 December 2026). The exact frameworks, database and host are **to be decided**: the choice is being researched and will be written here when it is made. Do not scaffold until then.
+Python and TypeScript (Abraham, 15 December 2026). Proposed: Python ingest builds one SQLite file; a TypeScript Hono API on Cloudflare Workers serves it from D1, and R2 holds the same file as the apps' offline pack. The proposal and phases are in [PLAN.md](PLAN.md); it still needs Abraham's yes, so do not scaffold until this line says it is confirmed.
 
 ## What it must do (any stack)
 

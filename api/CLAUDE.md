@@ -1,6 +1,6 @@
 # API: guide for Claude
 
-Python and TypeScript; the exact stack is to be decided (see `README.md`). Not scaffolded yet: do not pick frameworks or scaffold until the decision is written in `README.md`.
+Python and TypeScript; the proposed stack and phases are in `PLAN.md`, still to be confirmed (see `README.md`). Not scaffolded yet: do not pick frameworks or scaffold until the decision is written in `README.md`.
 
 ## Rules (any stack)
 
