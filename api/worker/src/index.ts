@@ -1,5 +1,8 @@
+import { OAuthProvider, type OAuthHelpers } from "@cloudflare/workers-oauth-provider";
 import { OpenAPIHono } from "@hono/zod-openapi";
-import type { AppEnv } from "./env";
+import { type AuthProps, handleAuth } from "./auth";
+import type { AppEnv, Env } from "./env";
+import { handleMcp } from "./mcp/server";
 import { content } from "./routes/content";
 import { search } from "./routes/search";
 
@@ -51,4 +54,40 @@ app.onError((err, c) => {
   return c.json({ error: "server_error", message: "Something went wrong" }, 500);
 });
 
-export default app;
+// The read API for the apps and the sign-in pages; everything that is not /mcp.
+export const api = app;
+
+const defaultHandler: ExportedHandler<Env & { OAUTH_PROVIDER: OAuthHelpers }> = {
+  async fetch(request, env, ctx) {
+    const auth = await handleAuth(request, env);
+    if (auth) return auth;
+    return app.fetch(request, env, ctx);
+  },
+};
+
+// /mcp needs a token from the sign-in above; ctx.props carries the GitHub login.
+const mcpHandler = {
+  fetch(request: Request, env: Env, ctx: ExecutionContext & { props: AuthProps }) {
+    return handleMcp(request, env.DB, ctx.props.login);
+  },
+};
+
+// The MCP endpoint's public address. Change it here if the Worker moves to its own domain.
+export const MCP_RESOURCE = "https://catholic-library-api.rodriguez-abraham63.workers.dev/mcp";
+
+export default new OAuthProvider<Env>({
+  resourceMetadata: {
+    resource: MCP_RESOURCE,
+    authorization_servers: [new URL(MCP_RESOURCE).origin],
+    resource_name: "Catholic Library",
+  },
+  requiredScopes: ["library:write"],
+  apiRoute: "/mcp",
+  apiHandler: mcpHandler as unknown as ExportedHandler<Env> & Required<Pick<ExportedHandler<Env>, "fetch">>,
+  defaultHandler: defaultHandler as unknown as ExportedHandler<Env>,
+  authorizeEndpoint: "/authorize",
+  tokenEndpoint: "/token",
+  clientRegistrationEndpoint: "/register",
+  scopesSupported: ["library:write"],
+  clientIdMetadataDocumentEnabled: true,
+});

@@ -50,3 +50,16 @@ npm run deploy
 ## Routes (`/v1`)
 
 `/health`, `/collections`, `/collections/:slug/works`, `/works/:slug`, `/works/:slug/sections/:number`, `/search?q=&limit=&offset=`, `/openapi.json`. Only published works are served.
+
+## MCP server (`/mcp`)
+
+Claude adds and corrects texts through the MCP server on the same Worker. Tools: `list_collections`, `list_works`, `read_section`, `list_changes`, `create_work`, `upload_sections`, `update_passage`, `publish_work`, `unpublish_work`. Every write is checked and recorded in `change_log` with the signed-in GitHub login. New works stay hidden until published.
+
+Sign-in is OAuth on the Worker (`@cloudflare/workers-oauth-provider`) with GitHub as the identity step. Only logins in `ALLOWED_GITHUB_LOGINS` (wrangler.jsonc) get a token.
+
+One-time setup:
+
+1. Create a GitHub OAuth App (github.com, Settings, Developer settings, OAuth Apps). Homepage `https://catholic-library-api.rodriguez-abraham63.workers.dev`, callback `https://catholic-library-api.rodriguez-abraham63.workers.dev/callback`.
+2. `npx wrangler kv namespace create OAUTH_KV` and put its id in wrangler.jsonc.
+3. `npx wrangler secret put GITHUB_CLIENT_ID` and `npx wrangler secret put GITHUB_CLIENT_SECRET`.
+4. `npm run deploy`, then add `https://catholic-library-api.rodriguez-abraham63.workers.dev/mcp` as a custom connector in Claude.

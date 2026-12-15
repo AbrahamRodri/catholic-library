@@ -3,8 +3,20 @@
   "name": "catholic-library-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": { "enabled": true },
+  "vars": {
+    // GitHub logins allowed to sign in to the MCP server, comma-separated.
+    "ALLOWED_GITHUB_LOGINS": "AbrahamRodri"
+  },
+  // Secrets (set with `wrangler secret put`): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET.
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      // Filled in after `wrangler kv namespace create OAUTH_KV`.
+      "id": "00000000000000000000000000000000"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
