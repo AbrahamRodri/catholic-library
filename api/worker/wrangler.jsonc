@@ -13,8 +13,7 @@
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",
-      // Filled in after `wrangler kv namespace create OAUTH_KV`.
-      "id": "00000000000000000000000000000000"
+      "id": "b8c5ffcd106240e1a4d6d6a56271db5d"
     }
   ],
   "d1_databases": [
