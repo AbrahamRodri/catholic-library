@@ -1,6 +1,6 @@
 # Screens
 
-From the design canvas: [Catholic library app: iOS screens](https://claude.ai/artifact/EroqLNWXzpJrMpPn1ZGLBi). iPhone, 390 x 844 points, Candlelit theme.
+From the design canvas: [Catholic Library: iOS screens](https://claude.ai/artifact/EroqLNWXzpJrMpPn1ZGLBi). iPhone, 390 x 844 points, Candlelit theme.
 
 ## Tabs
 

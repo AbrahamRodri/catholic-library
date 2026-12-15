@@ -1,6 +1,6 @@
-# Lumen Viae Library: guide for Claude
+# Catholic Library: guide for Claude
 
-A Catholic library app for iPhone (SwiftUI, iOS 17+) in the Lumen Viae look. Scripture (Douay-Rheims and the Latin Vulgate), catechisms, Fathers and Doctors, councils, papal documents, saints' lives, spiritual classics, prayers in Latin and English, and the liturgical calendar. The app's name is a working title.
+Catholic Library is an app for iPhone (SwiftUI, iOS 17+) in the Lumen Viae look (the look is borrowed from Abraham's Lumen Viae Rosary app; the app itself is Catholic Library, a separate product). Scripture (Douay-Rheims and the Latin Vulgate), catechisms, Fathers and Doctors, councils, papal documents, saints' lives, spiritual classics, prayers in Latin and English, and the liturgical calendar.
 
 iPieta is a reference for *which features* to have, nothing more. Never copy its name, branding, artwork, layouts or text.
 
@@ -18,7 +18,8 @@ iPieta is a reference for *which features* to have, nothing more. Never copy its
 
 - `Packages/LumenDesign/` is the design system (Swift package). The app imports it.
 - `design/tokens.json` is the source of truth for tokens. `Theme.swift` and `Typography.swift` mirror it; change all three together.
-- `App/` will hold the Xcode app (not created yet; see README).
+- `App/` will hold the Xcode app, `CatholicLibrary.xcodeproj` (not created yet; see README).
+- The package keeps the name `LumenDesign` because it names the look, not the app.
 
 ## Hard rules
 
