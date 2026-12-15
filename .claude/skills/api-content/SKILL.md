@@ -5,7 +5,7 @@ description: The Catholic Library content model and API contract shared by api/,
 
 # Content and the API
 
-The API (`api/`, planned Elixir, Phoenix, Ash, Postgres) holds every text. The apps never ship texts in code: they fetch from the API and cache what has been opened.
+The API (`api/`, Python and TypeScript, exact stack to be decided) holds every text. The apps never ship texts in code: they fetch from the API and cache what has been opened.
 
 ## The model
 

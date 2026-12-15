@@ -20,11 +20,14 @@ android/**/build/
 *.iml
 captures/
 
-# Elixir / Phoenix (api/)
-api/_build/
-api/deps/
-api/cover/
-api/priv/static/assets/
-api/.elixir_ls/
-*.ez
-erl_crash.dump
+# API (Python and TypeScript)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+.env
+.env.*
