@@ -14,6 +14,10 @@ This is a monorepo for three parts that ship together:
 
 The look is Lumen Viae's: "a dark chapel lit by one candle". Night grounds, cream type in Cinzel and EB Garamond, gold used sparingly, one gold act per screen. Design canvas: [Catholic Library: iOS screens](https://claude.ai/artifact/EroqLNWXzpJrMpPn1ZGLBi).
 
+## Specs and tasks
+
+Specs and tasks live in Linear (team Catholic-Library). Begin at [Start here: Catholic Library](https://linear.app/abraham-rodriguez/document/start-here-catholic-library-f6e98bdf9312), which links every spec: design direction, screens, Saved options, the app guide, the API plan, contract, playbook and text sources, onboarding, and v1 remaining work. The markdown in `docs/` mirrors some of these for Claude; change both together.
+
 ## Working in it with Claude
 
 `CLAUDE.md` at the root covers the whole repo. Each part has its own `CLAUDE.md` (`ios/`, `android/`, `api/`) that loads when you work there. Project skills in `.claude/skills/`:

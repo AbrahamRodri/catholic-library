@@ -17,6 +17,10 @@ iPieta is a reference for *which features* to have, nothing more. Never copy its
 
 Work in one part at a time and read that part's `CLAUDE.md` first. A change that crosses parts (a new field the API serves and both apps show) lands in one commit or in back-to-back commits, API first.
 
+## Specs live in Linear
+
+Every spec is a Linear Document in team Catholic-Library, indexed at [Start here: Catholic Library](https://linear.app/abraham-rodriguez/document/start-here-catholic-library-f6e98bdf9312). When a spec in `docs/` or `api/PLAN.md` changes, update its Linear page too. Linear is on the free tier: one issue per important task; small items go as a checklist inside that issue, not as new issues.
+
 ## Read before you change anything
 
 | File | Read it when you |
