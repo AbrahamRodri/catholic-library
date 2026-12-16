@@ -2,6 +2,8 @@
 
 The app is `App/CatholicLibrary.xcodeproj` (SwiftUI, iOS 17, iPhone). Open it in Xcode 16 or later and run the CatholicLibrary scheme. It depends on the local package `Packages/LumenDesign`, which brings [SwiftUIX](https://github.com/SwiftUIX/SwiftUIX) (MIT); Xcode fetches it by itself.
 
+On macOS 27 with Xcode 27, run the app in **Device Hub** (it replaces the Simulator app). A Simulator window opened from an older Xcode, such as 26.2, may ignore mouse clicks even though the app runs.
+
 The project file is generated from `App/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) and checked in. After adding, moving or deleting a source file, run `xcodegen generate` in `ios/App` (`brew install xcodegen`) and commit the result.
 
 ## What is built (bare bones)
