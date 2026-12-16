@@ -18,6 +18,8 @@ The look is Lumen Viae's: "a dark chapel lit by one candle". Night grounds, crea
 
 Specs and tasks live in Linear (team Catholic-Library). Begin at [Start here: Catholic Library](https://linear.app/abraham-rodriguez/document/start-here-catholic-library-f6e98bdf9312), which links every spec: design direction, screens, Saved options, the app guide, the API plan, contract, playbook and text sources, onboarding, and v1 remaining work. The markdown in `docs/` mirrors some of these for Claude; change both together.
 
+New to Cloudflare, Claude, MCP or any tool named here? Read the [Primer: the tools, the services and how they connect](https://linear.app/abraham-rodriguez/document/primer-the-tools-the-services-and-how-they-connect-9aa3eca74398). It explains each service in plain words, how the pieces fit, how the project is built with Claude, and has a glossary.
+
 ## Working in it with Claude
 
 `CLAUDE.md` at the root covers the whole repo. Each part has its own `CLAUDE.md` (`ios/`, `android/`, `api/`) that loads when you work there. Project skills in `.claude/skills/`:
