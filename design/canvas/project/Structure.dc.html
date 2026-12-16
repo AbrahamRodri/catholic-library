@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The structure of the app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<style>
+body{margin:0;background:#050509}
+a{color:#C9B98F;text-decoration:none}a:hover{color:#F3D89A}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.k{font-family:Cinzel,serif;font-size:10px;line-height:14px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#E3BC5B}
+.t{font-family:Cinzel,serif;font-weight:600;font-size:16px;line-height:21px;color:#F6F1E4}
+.i{font-style:italic;font-size:14px;line-height:19px;color:#8B8BA5}
+.row{display:flex;align-items:center;gap:14px;color:#F6F1E4}
+.col{display:flex;flex-direction:column}
+.rd{margin:0;font-size:18px;line-height:28px}
+</style>
+</helmet>
+<div style="width:560px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:linear-gradient(180deg,#050509 0%,#0A0A15 45%,#050509 100%);color:#F6F1E4;font-family:'EB Garamond',serif;font-weight:500">
+
+<div style="padding:48px 40px;display:flex;flex-direction:column;gap:22px">
+<header class="col" style="gap:6px"><span class="k">Catholic Library · bare bones</span><h1 style="margin:0;font-family:Cinzel,serif;font-weight:400;font-size:28px;line-height:34px;letter-spacing:0.5px">The structure</h1></header>
+<section class="col"><h2 class="k" style="margin:0;padding-bottom:8px;border-bottom:1px solid rgba(227,188,91,0.3)">Three tabs</h2>
+<div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(227,188,91,0.16);"><span style="width:26px;flex:none;font-family:Cinzel,serif;font-size:13px;line-height:21px;color:#E3BC5B">1</span><div class="col" style="flex:1;gap:2px"><span class="t">Library</span><span style="font-size:15px;line-height:21px;color:#C9B98F">Collections, then a collection's books, then a book's contents, then the page.</span></div></div>
+<div style="display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(227,188,91,0.16);"><span style="width:26px;flex:none;font-family:Cinzel,serif;font-size:13px;line-height:21px;color:#E3BC5B">2</span><div class="col" style="flex:1;gap:2px"><span class="t">Search</span><span style="font-size:15px;line-height:21px;color:#C9B98F">One field across every text. A result opens the page at that place.</span></div></div>
+<div style="display:flex;gap:14px;padding:10px 0;"><span style="width:26px;flex:none;font-family:Cinzel,serif;font-size:13px;line-height:21px;color:#E3BC5B">3</span><div class="col" style="flex:1;gap:2px"><span class="t">Saved</span><span style="font-size:15px;line-height:21px;color:#C9B98F">Where you left off and your bookmarks. Each opens the page.</span></div></div>
+</section>
+<section class="col"><h2 class="k" style="margin:0;padding-bottom:8px;border-bottom:1px solid rgba(227,188,91,0.3)">One reader</h2>
+<div style="display:flex;gap:14px;padding:10px 0;"><span style="width:26px;flex:none;font-family:Cinzel,serif;font-size:13px;line-height:21px;color:#E3BC5B"></span><div class="col" style="flex:1;gap:2px"><span class="t">The page</span><span style="font-size:15px;line-height:21px;color:#C9B98F">Every text opens in the same reader: the words, text size, a bookmark, the chapter before and after.</span></div></div>
+</section>
+<section class="col"><h2 class="k" style="margin:0;padding-bottom:8px;border-bottom:1px solid rgba(227,188,91,0.3)">What every text is</h2>
+<div style="display:flex;gap:14px;padding:10px 0;"><span style="width:26px;flex:none;font-family:Cinzel,serif;font-size:13px;line-height:21px;color:#E3BC5B"></span><div class="col" style="flex:1;gap:2px"><span class="t">Collection, author, title, parts</span><span style="font-size:15px;line-height:21px;color:#C9B98F">Scripture, a catechism, a sermon and a prayer all share this one shape, so one list, one contents screen and one reader serve them all.</span></div></div>
+</section>
+<section class="col"><h2 class="k" style="margin:0;padding-bottom:8px;border-bottom:1px solid rgba(227,188,91,0.3)">Left for later</h2>
+<div style="display:flex;gap:14px;padding:10px 0;"><span style="width:26px;flex:none;font-family:Cinzel,serif;font-size:13px;line-height:21px;color:#E3BC5B"></span><div class="col" style="flex:1;gap:2px"><span class="t">Not in the first build</span><span style="font-size:15px;line-height:21px;color:#C9B98F">Today and the calendar. Highlights and notes. Latin beside the English. Your own shelves. Themes. Covers.</span></div></div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

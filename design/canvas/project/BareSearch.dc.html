@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bare bones: search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<style>
+body{margin:0;background:#050509}
+a{color:#C9B98F;text-decoration:none}a:hover{color:#F3D89A}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.k{font-family:Cinzel,serif;font-size:10px;line-height:14px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#E3BC5B}
+.t{font-family:Cinzel,serif;font-weight:600;font-size:16px;line-height:21px;color:#F6F1E4}
+.i{font-style:italic;font-size:14px;line-height:19px;color:#8B8BA5}
+.row{display:flex;align-items:center;gap:14px;color:#F6F1E4}
+.col{display:flex;flex-direction:column}
+.rd{margin:0;font-size:18px;line-height:28px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:linear-gradient(180deg,#050509 0%,#0A0A15 45%,#050509 100%);color:#F6F1E4;font-family:'EB Garamond',serif;font-weight:500">
+
+<div style="padding:56px 24px 0;display:flex;flex-direction:column;gap:14px">
+<header class="col" style="gap:6px"><span class="k">Every text at once</span><h1 style="margin:0;font-family:Cinzel,serif;font-weight:400;font-size:26px;line-height:32px;letter-spacing:0.5px">Search</h1></header>
+<label style="box-sizing:border-box;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;border:1px solid #E3BC5B;background:rgba(21,21,33,0.7)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3BC5B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span style="position:absolute;left:-9999px">Search the library</span>
+<input value="humble" style="flex:1;min-width:0;background:none;border:0;outline:none;color:#F6F1E4;font-family:'EB Garamond',serif;font-size:17px"></label>
+<div class="col">
+<a href="BareReader.dc.html" class="col" style="gap:2px;padding:10px 0;border-bottom:1px solid rgba(227,188,91,0.16);color:#F6F1E4"><span class="t" style="font-size:15px">Matthew 11:29</span><span class="i">Holy Scripture</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Take up my yoke upon you, and learn of me, because I am meek, and humble of heart.</span></a>
+<a href="BareReader.dc.html" class="col" style="gap:2px;padding:10px 0;border-bottom:1px solid rgba(227,188,91,0.16);color:#F6F1E4"><span class="t" style="font-size:15px">James 4:6</span><span class="i">Holy Scripture</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">God resisteth the proud, and giveth grace to the humble.</span></a>
+<a href="BareReader.dc.html" class="col" style="gap:2px;padding:10px 0;border-bottom:1px solid rgba(227,188,91,0.16);color:#F6F1E4"><span class="t" style="font-size:15px">Of having a humble opinion of oneself</span><span class="i">The Imitation of Christ · Book I, Chapter 2</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Indeed an humble husbandman that serveth God is better than a proud philosopher.</span></a>
+<a href="BareReader.dc.html" class="col" style="gap:2px;padding:10px 0;color:#F6F1E4"><span class="t" style="font-size:15px">Litany of the Sacred Heart</span><span class="i">Prayers</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Jesus, meek and humble of heart, make our hearts like unto Thine.</span></a>
+</div>
+</div>
+<nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 0;display:flex;background:#050509;border-top:1px solid rgba(227,188,91,0.16)"><a href="BareLibrary.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#8B8BA5;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m14 5 3.6-1 3 15.4-3.6 1z"/></svg><span>Library</span></a><a href="BareSearch.dc.html" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#E3BC5B;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E3BC5B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></a><a href="BareSaved.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#8B8BA5;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20Z"/></svg><span>Saved</span></a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

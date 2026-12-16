@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search across the library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<style>
+body{margin:0;background:#050509}
+a{color:#C9B98F;text-decoration:none}a:hover{color:#F3D89A}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.k{font-family:Cinzel,serif;font-size:10px;line-height:14px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#E3BC5B}
+.t{font-family:Cinzel,serif;font-weight:600;font-size:16px;line-height:21px;color:#F6F1E4}
+.i{font-style:italic;font-size:14px;line-height:19px;color:#8B8BA5}
+.row{display:flex;align-items:center;gap:14px;color:#F6F1E4}
+.col{display:flex;flex-direction:column}
+.rd{margin:0;font-size:18px;line-height:28px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:linear-gradient(180deg,#050509 0%,#0A0A15 45%,#050509 100%);color:#F6F1E4;font-family:'EB Garamond',serif;font-weight:500">
+
+<div style="padding:56px 24px 0;display:flex;flex-direction:column;gap:12px">
+<h1 style="position:absolute;left:-9999px">Search the library</h1>
+<div style="display:flex;align-items:center;gap:12px">
+<label style="flex:1;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 16px;border-radius:22px;border:1px solid #E3BC5B;background:rgba(21,21,33,0.7)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3BC5B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span style="position:absolute;left:-9999px">Search the library</span>
+<input value="humble" style="flex:1;min-width:0;background:none;border:0;outline:none;color:#F6F1E4;font-family:'EB Garamond',serif;font-size:17px">
+<button aria-label="Clear" style="width:28px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></label>
+<a href="Library.dc.html" style="flex:none;min-height:44px;display:flex;align-items:center;font-size:16px">Cancel</a>
+</div>
+<div role="group" aria-label="Search in" style="display:flex;gap:8px;margin:0 -24px;padding:0 24px;overflow:hidden"><button aria-pressed="true" style="flex:none;height:36px;padding:0 16px;border-radius:18px;background:#1E1E2E;border:1px solid rgba(227,188,91,0.3);color:#F3D89A;font-size:15px">Everything</button><button aria-pressed="false" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(227,188,91,0.16);color:#C9B98F;font-size:15px">Scripture</button><button aria-pressed="false" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(227,188,91,0.16);color:#C9B98F;font-size:15px">Books</button><button aria-pressed="false" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(227,188,91,0.16);color:#C9B98F;font-size:15px">Prayers</button><button aria-pressed="false" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(227,188,91,0.16);color:#C9B98F;font-size:15px">Your notes</button></div>
+
+<section class="col">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:30px;border-bottom:1px solid rgba(227,188,91,0.3)"><h2 class="k" style="margin:0">Holy Scripture</h2><a href="#" style="font-size:14px;font-style:italic">See all</a></div>
+<a href="Reader.dc.html" class="col" style="gap:2px;padding:9px 0;border-bottom:1px solid rgba(227,188,91,0.16);color:#F6F1E4"><span class="t" style="font-size:15px">Matthew 11:29</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Take up my yoke upon you, and learn of me, because I am meek, and <mark style="background:rgba(227,188,91,0.22);color:#F3D89A;border-radius:2px;padding:0 1px">humble</mark> of heart.</span></a>
+<a href="Reader.dc.html" class="col" style="gap:2px;padding:9px 0;color:#F6F1E4"><span class="t" style="font-size:15px">James 4:6</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">God resisteth the proud, and giveth grace to the <mark style="background:rgba(227,188,91,0.22);color:#F3D89A;border-radius:2px;padding:0 1px">humble</mark>.</span></a>
+</section>
+
+<section class="col">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:30px;border-bottom:1px solid rgba(227,188,91,0.3)"><h2 class="k" style="margin:0">Books</h2><a href="#" style="font-size:14px;font-style:italic">See all</a></div>
+<a href="Reader.dc.html" class="col" style="gap:2px;padding:9px 0;border-bottom:1px solid rgba(227,188,91,0.16);color:#F6F1E4"><span class="t" style="font-size:15px">Of having a humble opinion of oneself</span><span class="i">The Imitation of Christ · Book I, Chapter 2</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Indeed an <mark style="background:rgba(227,188,91,0.22);color:#F3D89A;border-radius:2px;padding:0 1px">humble</mark> husbandman that serveth God is better than a proud philosopher.</span></a>
+<a href="Reader.dc.html" class="col" style="gap:2px;padding:9px 0;color:#F6F1E4"><span class="t" style="font-size:15px">Of humility</span><span class="i">The Rule of St. Benedict · Chapter 7</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Every one that exalteth himself shall be <mark style="background:rgba(227,188,91,0.22);color:#F3D89A;border-radius:2px;padding:0 1px">humble</mark>d, and he that humbleth himself shall be exalted.</span></a>
+</section>
+
+<section class="col">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:30px;border-bottom:1px solid rgba(227,188,91,0.3)"><h2 class="k" style="margin:0">Prayers</h2><a href="#" style="font-size:14px;font-style:italic">See all</a></div>
+<a href="Reader.dc.html" class="col" style="gap:2px;padding:9px 0;color:#F6F1E4"><span class="t" style="font-size:15px">Litany of the Sacred Heart</span><span class="i">Litanies</span><span style="font-size:15px;line-height:21px;color:#D9D3C4">Jesus, meek and <mark style="background:rgba(227,188,91,0.22);color:#F3D89A;border-radius:2px;padding:0 1px">humble</mark> of heart, make our hearts like unto Thine.</span></a>
+</section>
+</div>
+<nav aria-label="Tabs" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:10px 8px 0;display:flex;background:linear-gradient(180deg,rgba(5,5,9,0.9) 0%,#050509 40%);border-top:1px solid rgba(227,188,91,0.16)"><a href="Main.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#8B8BA5;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1.6 2-2.4 3.4-2.4 4.6a2.4 2.4 0 0 0 4.8 0C14.4 6.4 13.6 5 12 3Z"/><path d="M9.5 11h5v10h-5z"/><path d="M7 21h10"/></svg><span>Today</span></a><a href="Library.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#8B8BA5;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m14 5 3.6-1 3 15.4-3.6 1z"/></svg><span>Library</span></a><a href="Search.dc.html" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#E3BC5B;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E3BC5B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></a><a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#8B8BA5;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3Z"/><path d="M11.5 8v6M9.2 10.2h4.6"/></svg><span>Prayers</span></a><a href="Notebook.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;color:#8B8BA5;font-family:Cinzel,serif;font-size:10px;letter-spacing:1px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8BA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h11v18H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M4 7.5h3.5M4 12h3.5M4 16.5h3.5M11 8h4M11 12h4"/></svg><span>Notebook</span></a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

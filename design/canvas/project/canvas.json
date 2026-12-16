@@ -1,0 +1,286 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Book.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "A book and its contents",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Library.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Library",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Today",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Notebook.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Notebook",
+   "w": 390,
+   "x": 1410,
+   "y": 1264
+  },
+  "Reader.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Reading",
+   "w": 390,
+   "x": 0,
+   "y": 1264
+  },
+  "ReaderSelect.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Choosing words to keep",
+   "w": 390,
+   "x": 470,
+   "y": 1264
+  },
+  "ReaderSettings.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Text and page",
+   "w": 390,
+   "x": 940,
+   "y": 1264
+  },
+  "Search.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "Search across the library",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "Shelf.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 44,
+   "title": "A shelf",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Structure.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 560,
+   "h": 844,
+   "title": "The structure",
+   "page": "bare"
+  },
+  "BareLibrary.dc.html": {
+   "x": 640,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Library",
+   "page": "bare",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "BareCollection.dc.html": {
+   "x": 1110,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A collection",
+   "page": "bare",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "BareBook.dc.html": {
+   "x": 1580,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A book",
+   "page": "bare",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "BareReader.dc.html": {
+   "x": 2050,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "The page",
+   "page": "bare",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "BareSearch.dc.html": {
+   "x": 2520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Search",
+   "page": "bare",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "BareSaved.dc.html": {
+   "x": 2990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Saved",
+   "page": "bare",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "SavedA.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u00b7 One list by date",
+   "page": "saved",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "SavedB.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B \u00b7 Grouped by book",
+   "page": "saved",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "SavedC.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C \u00b7 With the words",
+   "page": "saved",
+   "radius": 44,
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-15T22:40:00Z",
+  "v": 1
+ },
+ "designSystems": [
+  {
+   "artifact": "87b64ee0-9a6a-4987-ad4b-6a3994c50404",
+   "copiedAt": "2026-12-15T22:40:00Z",
+   "namespace": "lumen-viae",
+   "title": "Lumen Viae",
+   "version": null
+  }
+ ],
+ "launch": {
+  "view": "canvas",
+  "page": "saved"
+ },
+ "noteOrder": [
+  "find",
+  "read",
+  "assume",
+  "bare",
+  "savedtitle"
+ ],
+ "notes": {
+  "assume": {
+   "fill": "gray",
+   "text": "Working assumptions. Candlelit theme, Cinzel and EB Garamond, one filled gold act per screen, ruled ledgers. Five tabs: Today, Library, Search, Prayers, Notebook. Scripture sits in the Library and the calendar opens from Today. Progress is a gold thread and a place (Chapter 3 of 25), never a percentage or minutes left, to keep the Lumen Viae rule. Covers are drawn in type until real ones exist. Sample passages need checking against the source texts.",
+   "w": 390,
+   "x": 1880,
+   "y": 1264
+  },
+  "find": {
+   "kind": "title1",
+   "maxW": 2270,
+   "text": "Find: today, the library, a shelf, a book, search",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "read": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Read and keep: the page, choosing words, settings, notebook",
+   "w": 240,
+   "x": 0,
+   "y": 964
+  },
+  "bare": {
+   "x": 0,
+   "y": -300,
+   "text": "Bare bones: three tabs, one reader",
+   "kind": "title1",
+   "maxW": 3380,
+   "page": "bare"
+  },
+  "savedtitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Saved: three ways to lay it out",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "saved"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Library.dc.html",
+  "Shelf.dc.html",
+  "Book.dc.html",
+  "Search.dc.html",
+  "Reader.dc.html",
+  "ReaderSelect.dc.html",
+  "ReaderSettings.dc.html",
+  "Notebook.dc.html",
+  "Structure.dc.html",
+  "BareLibrary.dc.html",
+  "BareCollection.dc.html",
+  "BareBook.dc.html",
+  "BareReader.dc.html",
+  "BareSearch.dc.html",
+  "BareSaved.dc.html",
+  "SavedA.dc.html",
+  "SavedB.dc.html",
+  "SavedC.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "vision",
+   "name": "Fuller vision"
+  },
+  {
+   "id": "bare",
+   "name": "Bare bones"
+  },
+  {
+   "id": "saved",
+   "name": "Saved options"
+  }
+ ],
+ "title": "Catholic Library: reader redesign"
+}
